@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disa_fite - كوتش الجيم أونلاين</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #070707;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 0px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b00;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffaa00;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0f05 25%, #0d0d0d 50%, #1a0f05 75%, #0a0a0a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 10% 30%, rgba(255,140,0,0.15), transparent 25%),
+                radial-gradient(circle at 85% 70%, rgba(255,107,0,0.12), transparent 30%);
+            background-blend-mode: screen;
+            z-index: -1;
+            pointer-events: none;
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 1.2; }
+        }
+
+        @keyframes iconGentleFloat {
+            0%, 100% { 
+                transform: translateY(0px) scale(1);
+            }
+            50% { 
+                transform: translateY(-15px) scale(1.05);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes textReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) rotateX(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        @keyframes textGlitch {
+            0%, 100% {
+                text-shadow: 
+                    -2px 0 #ff6b00,
+                    2px 0 #ffaa00,
+                    0 0 20px rgba(255,107,0,0.8);
+            }
+            25% {
+                text-shadow: 
+                    2px 0 #ff6b00,
+                    -2px 0 #ffaa00,
+                    0 0 30px rgba(255,140,0,0.8);
+            }
+            50% {
+                text-shadow: 
+                    0 2px #ff6b00,
+                    0 -2px #ffaa00,
+                    0 0 40px rgba(255,107,0,0.8);
+            }
+            75% {
+                text-shadow: 
+                    -2px -2px #ff6b00,
+                    2px 2px #ffaa00,
+                    0 0 25px rgba(255,140,0,0.8);
+            }
+        }
+
+        @keyframes textWave {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            25% {
+                transform: translateY(-8px);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            75% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes textShine {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes heroGlow {
+            0%, 100% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        @keyframes floatingIcon {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.8), rgba(0,0,0,0.5));
+            padding: 12px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+            border-bottom: 3px solid rgba(255, 140, 0, 0.9);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button {
+            background: linear-gradient(90deg, #ff8c00, #ff6b00);
+            border: 0;
+            padding: 6px 12px;
+            border-radius: 18px;
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255,107,0,0.2);
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,0,0.4);
+        }
+
+        .brand-text {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #ffaa00, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .logo .tagline { 
+            font-size: 10px; 
+            color: rgba(255,255,255,0.7); 
+        }
+        
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,107,0,0.3), transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: heroGlow 4s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b00, #ffa500, #ffff00, #ffa500, #ff6b00);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            position: relative;
+            z-index: 1;
+            animation: 
+                textReveal 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                textGlitch 4s ease-in-out infinite,
+                textWave 3s ease-in-out infinite,
+                textShine 8s linear infinite;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 0 20px rgba(255,107,0,0.6));
+        }
+
+        .hero h1:hover {
+            animation-play-state: paused;
+            filter: drop-shadow(0 0 40px rgba(255,107,0,1)) drop-shadow(0 0 20px rgba(255,215,0,0.8));
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #ccc;
+            animation: fadeInUp 1.2s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.3;
+            animation: floatingIcon 6s ease-in-out infinite;
+        }
+        
+        .motivation {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffaa00 100%);
+            padding: 60px 20px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255,200,0,0.5);
+            border-radius: 25px;
+        }
+
+        .motivation-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .motivation h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+        
+        .motivation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .motivation-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            padding: 30px 25px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 140, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .motivation-card:nth-child(1) { animation-delay: 0.1s; }
+        .motivation-card:nth-child(2) { animation-delay: 0.2s; }
+        .motivation-card:nth-child(3) { animation-delay: 0.3s; }
+        .motivation-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        .motivation-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: rgba(255, 140, 0, 0.8);
+            box-shadow: 
+                0 12px 30px rgba(255, 107, 0, 0.5),
+                0 16px 40px rgba(255, 140, 0, 0.4),
+                inset 0 1px 10px rgba(255,255,255,0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
+        }
+
+        .motivation-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 900;
+            position: relative;
+            z-index: 2;
+        }
+
+        .motivation-card .emoji {
+            display: inline-block;
+            animation: iconGentleFloat 3s ease-in-out infinite;
+            font-size: 36px;
+        }
+
+        .motivation-card p {
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .packages {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .packages h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #ff6b00;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        
+        .package-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.95) 0%, rgba(61, 61, 61, 0.95) 100%);
+            padding: 35px;
+            border-radius: 20px;
+            border: 3px solid rgba(255,140,0,0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .package-card:nth-child(1) { animation-delay: 0.1s; }
+        .package-card:nth-child(2) { animation-delay: 0.2s; }
+        .package-card:nth-child(3) { animation-delay: 0.3s; }
+        .package-card:nth-child(4) { animation-delay: 0.4s; }
+        .package-card:nth-child(5) { animation-delay: 0.5s; }
+        
+        .package-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 107, 0, 0.6);
+            border-color: rgba(255,140,0,0.8);
+        }
+        
+        .package-card.popular {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffaa00 100%);
+            transform: scale(1.08);
+            box-shadow: 0 15px 50px rgba(255, 107, 0, 0.6);
+            border-color: rgba(255,215,0,0.8);
+        }
+
+        .package-card.popular:hover {
+            transform: scale(1.12) translateY(-25px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ffd700;
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .package-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            color: #ffa500;
+            transition: all 0.3s ease;
+        }
+
+        .package-card:hover .price {
+            transform: scale(1.1);
+            color: #ffaa00;
+        }
+        
+        .package-card.popular .price {
+            color: #fff;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 25px 0;
+        }
+        
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .features li:hover {
+            transform: translateX(10px);
+            color: #ffaa00;
+        }
+        
+        .features li:before {
+            content: "✓ ";
+            color: #ff6b00;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .duration-selector {
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(40, 40, 40, 0.8));
+            border-radius: 12px;
+            border: 2px solid rgba(255,140,0,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .duration-selector:hover {
+            border-color: rgba(255,140,0,0.8);
+            box-shadow: 0 0 15px rgba(255,140,0,0.3);
+        }
+
+        .duration-selector label {
+            display: block;
+            margin-bottom: 12px;
+            color: #ffa500;
+            font-weight: 800;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .duration-selector select {
+            width: 100%;
+            padding: 12px 10px;
+            border-radius: 10px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 2px solid #ff8c00;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .duration-selector select:focus {
+            outline: none;
+            border-color: #ffaa00;
+            box-shadow: 0 0 0 3px rgba(255,140,0,0.25);
+        }
+
+        .subscribe-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255,107,0,0.3);
+        }
+        
+        .subscribe-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.5);
+        }
+
+        .subscribe-btn:active {
+            transform: translateY(0);
+        }
+
+        .important-notice {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffaa00 100%);
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin: 80px auto;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255,215,0,0.8);
+            box-shadow: 
+                0 8px 30px rgba(255, 107, 0, 0.5),
+                0 15px 50px rgba(255, 140, 0, 0.4);
+        }
+
+        .important-notice-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .important-notice-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .important-notice-text {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .important-notice-text strong {
+            font-weight: 900;
+            font-size: 22px;
+            display: block;
+            margin: 8px 0;
+        }
+
+        .stage-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .stage {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.95), rgba(61, 61, 61, 0.95));
+            padding: 35px 25px;
+            border-radius: 18px;
+            border-left: 5px solid #ff6b00;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .stage:nth-child(1) { animation-delay: 0.1s; }
+        .stage:nth-child(2) { animation-delay: 0.2s; }
+        .stage:nth-child(3) { animation-delay: 0.3s; }
+        .stage:nth-child(4) { animation-delay: 0.4s; }
+
+        .stage:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.4);
+            border-left-color: #ffaa00;
+        }
+
+        .stage-number {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: iconGentleFloat 3s ease-in-out infinite;
+        }
+
+        .stage h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #ff6b00;
+            font-weight: 900;
+        }
+
+        .stage p {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 80px;
+            padding: 60px 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .cta-title {
+            font-size: 42px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b00, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .cta-subtitle {
+            font-size: 20px;
+            color: #ccc;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .whatsapp-cta {
+            display: inline-block;
+            margin-top: 30px;
+            background: linear-gradient(135deg, #ff8c00, #ff6b00);
+            color: #fff;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 900;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 140, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .whatsapp-cta:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.8);
+        }
+
+        .whatsapp-cta:active {
+            transform: translateY(0);
+        }
+
+        footer {
+            background: linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+            padding: 60px 20px 20px;
+            border-top: 3px solid rgba(255, 140, 0, 0.6);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,107,0,0.2), rgba(255,140,0,0.2));
+            border: 2px solid rgba(255,140,0,0.5);
+            color: #ff6b00;
+            font-size: 24px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.1);
+            background: linear-gradient(135deg, rgba(255,107,0,0.4), rgba(255,140,0,0.4));
+            border-color: rgba(255,140,0,0.8);
+            box-shadow: 0 8px 20px rgba(255,107,0,0.4);
+        }
+
+        .contact-info {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #ffa500;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,140,0,0.3);
+            margin-top: 20px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+            max-width: 700px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            position: relative;
+            border: 2px solid #ff6b00;
+            width: calc(100% - 20px);
+            box-shadow: 0 10px 40px rgba(255, 107, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ff6b00;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+        
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ff6b00;
+            font-size: 24px;
+            padding-right: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #ffa500;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff6b00;
+            border-radius: 8px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ffa500;
+            box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.2);
+            background: #222;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .payment-method {
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.15), rgba(255, 140, 0, 0.25));
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border: 3px solid #ff6b00;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-method h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #ff6b00;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .payment-method p {
+            font-size: 16px;
+            margin: 8px 0;
+            color: #ffa500;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 140, 0, 0.5);
+            cursor: pointer;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(255, 107, 0, 0.6);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(255,107,0,0.3);
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .submit-btn.loading {
+            background: linear-gradient(135deg, #cc5500, #dd7700);
+        }
+
+        .package-info {
+            background: rgba(255,107,0,0.2);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6b00;
+            text-align: center;
+        }
+
+        .package-info h3 {
+            color: #ff6b00;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .package-info p {
+            color: #ffa500;
+            font-size: 16px;
+            margin: 6px 0;
+            display: block;
+            width: 100%;
+        }
+
+        .admin-container {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .admin-container.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #2d2d2d, #3d3d3d);
+            padding: 30px;
+            border-radius: 15px;
+            border-bottom: 4px solid #ff6b00;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-header h1 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #ff6b00, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .admin-header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .admin-action-btn {
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: 0;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .admin-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.4);
+        }
+
+        .admin-action-btn.back-btn {
+            background: linear-gradient(135deg, #666, #888);
+        }
+
+        .admin-action-btn.back-btn:hover {
+            box-shadow: 0 5px 15px rgba(100, 100, 100, 0.4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9), rgba(61, 61, 61, 0.9));
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff6b00;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .filter-section {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9), rgba(61, 61, 61, 0.9));
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .filter-section input {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            background: rgba(30, 30, 30, 0.8);
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            background: transparent;
+            color: #ffa500;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            color: #fff;
+            border-color: #ff6b00;
+        }
+
+        .request-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9), rgba(61, 61, 61, 0.9));
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+            border-color: rgba(255, 107, 0, 0.6);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .status-pending {
+            background: rgba(255, 152, 0, 0.3);
+            color: #ffb366;
+            border: 1px solid #ff9800;
+        }
+
+        .status-accepted {
+            background: rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+
+        .status-rejected {
+            background: rgba(244, 67, 54, 0.3);
+            color: #f44336;
+            border: 1px solid #f44336;
+        }
+
+        .request-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 107, 0, 0.1);
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: #ffa500;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #ccc;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 107, 0, 0.2);
+        }
+
+        .image-thumbnail {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-thumbnail:hover {
+            border-color: rgba(255, 107, 0, 0.6);
+            transform: scale(1.02);
+        }
+
+        .image-thumbnail img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .image-label {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255, 107, 0, 0.9);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .no-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(100, 100, 100, 0.2);
+            border-radius: 8px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 107, 0, 0.5);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .accept-btn {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: #fff;
+        }
+
+        .accept-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .reject-btn {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            color: #fff;
+        }
+
+        .reject-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            color: #fff;
+        }
+
+        .delete-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.4);
+        }
+
+        .delete-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #countryCode {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #countryCode:hover {
+            border-color: #ffaa00 !important;
+            background: #252525 !important;
+        }
+
+        #countryCode:focus {
+            outline: none;
+            border-color: #ffaa00 !important;
+            box-shadow: 0 0 10px rgba(255,140,0,0.4);
+        }
+
+        #phone {
+            transition: all 0.3s ease;
+        }
+
+        #phone:hover {
+            border-color: #ffaa00;
+        }
+
+        #phone:focus {
+            outline: none;
+            border-color: #ffaa00;
+            box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.2);
+        }
+
+        #phone::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .cta-title {
+                font-size: 28px;
+            }
+
+            .important-notice {
+                padding: 30px 20px;
+            }
+
+            .contact-info {
+                gap: 15px;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.popular {
+                transform: scale(1);
+            }
+
+            .request-content {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .admin-header-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="mainPage">
+        <header>
+            <nav>
+                <div class="logo">
+                    <div>
+                        <span class="brand-text">Disa_fite</span>
+                        <span class="tagline">مدرب معتمد</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 5px;">
+                    <button id="openAuthBtn" onclick="openAuthModal()">تسجيل / دخول</button>
+                    <button id="userMenu" style="display:none;" onclick="handleLogout()">تسجيل خروج</button>
+                    <button id="adminBtn" style="display:none;" onclick="openAdminModal()">🔐 إدارة</button>
+                </div>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <div class="floating-icons">
+                <div class="floating-icon" style="left: 10%; top: 20%;">💪</div>
+                <div class="floating-icon" style="right: 10%; top: 30%; animation-delay: 1s;">🏋️</div>
+                <div class="floating-icon" style="left: 50%; bottom: 20%; animation-delay: 2s;">🔥</div>
+            </div>
+            <h1>حول جسمك.. غير حياتك</h1>
+            <p>رحلتك للجسم المثالي تبدأ من هنا 🔥</p>
+        </div>
+
+        <div class="motivation">
+            <div class="motivation-content">
+                <h2>ليه تختارنا؟</h2>
+                <p style="font-size: 18px; margin-bottom: 25px; font-weight: 700;">إحنا شريكك في النجاح والتحول!</p>
+                
+                <div class="motivation-grid">
+                    <div class="motivation-card">
+                        <h3><span class="emoji">🎯</span> خطة شخصية</h3>
+                        <p>برنامج مخصص ليك بناء على أهدافك</p>
+                    </div>
+                    
+                    <div class="motivation-card">
+                        <h3><span class="emoji">📊</span> نتائج مضمونة</h3>
+                        <p>نظام علمي مع آلاف العملاء الراضين</p>
+                    </div>
+                    
+                    <div class="motivation-card">
+                        <h3><span class="emoji">💬</span> متابعة يومية</h3>
+                        <p>معاك 24/7 حتى تحقق هدفك</p>
+                    </div>
+                    
+                    <div class="motivation-card">
+                        <h3><span class="emoji">🍎</span> نظام غذائي</h3>
+                        <p>أكلات لذيذة مناسبة لحياتك</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="packages">
+            <h2>اختار الباقة المناسبة 🎁</h2>
+            <div class="packages-grid" id="packagesContainer"></div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, rgba(255,107,0,0.1), rgba(255,140,0,0.08)); border-top: 3px solid #ff6b00; border-bottom: 3px solid #ff6b00; padding: 60px 20px; margin: 60px 0;">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="important-notice">
+                    <div class="important-notice-content">
+                        <div class="important-notice-title">⏱️ مهم جداً</div>
+                        <div class="important-notice-text">
+                            في خلال <strong>24 ساعة</strong> فريق Disa_fite بيتواصل معاك يأكد الاشتراك ✅
+                        </div>
+                        <div class="important-notice-text">
+                            وبعدها يأخذ منك المعلومات والتفاصيل المطلوبة لتصميم البرامج بدقة 📋
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 50px;">
+                    <h2 style="font-size: 32px; text-align: center; margin-bottom: 40px; color: #ff6b00;">🚀 الخطة</h2>
+                    
+                    <div class="stage-container">
+                        <div class="stage">
+                            <div class="stage-number">1️⃣</div>
+                            <h3>خذ القرار</h3>
+                            <p>قرر تطور من جسمك وصحتك وتبدأ رحلة التحول الحقيقية 💪</p>
+                        </div>
+
+                        <div class="stage">
+                            <div class="stage-number">2️⃣</div>
+                            <h3>انضم معنا</h3>
+                            <p>اختر الباقة المناسبة ليك واشترك عشان تطور من جسمك وصحتك 🔥</p>
+                        </div>
+
+                        <div class="stage">
+                            <div class="stage-number">3️⃣</div>
+                            <h3>التزم وثق</h3>
+                            <p>توكل على الله والتزم بالبرنامج وخلي الباقي على فريق Disa_fite! 🎯</p>
+                        </div>
+
+                        <div class="stage">
+                            <div class="stage-number">4️⃣</div>
+                            <h3>تحول حقيقي</h3>
+                            <p>بعد الاشتراك يتم التواصل معاك وتنضم لمجتمع Disa_fite المميز! 👑</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h2 class="cta-title">🚀 جاهز تبدأ رحلتك؟</h2>
+                    <p class="cta-subtitle">حول حلمك لواقع معنا الآن</p>
+                    <a href="https://wa.me/201270247394?text=أريد%20الاشتراك%20الآن" target="_blank" class="whatsapp-cta">
+                        💬 تواصل عبر واتساب الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="https://wa.me/201270247394" target="_blank" class="social-link" title="واتساب">💬</a>
+                    <a href="https://instagram.com" target="_blank" class="social-link" title="انستاجرام">📸</a>
+                    <a href="https://facebook.com" target="_blank" class="social-link" title="فيسبوك">👥</a>
+                    <a href="mailto:info@disafite.com" class="social-link" title="البريد">📧</a>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-item">📱 +201270247394</div>
+                    <div class="contact-item">✉️ info@disafite.com</div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>© 2025 Disa_fite | جميع الحقوق محفوظة</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="adminPanel" class="admin-container">
+        <div class="admin-header">
+            <h1>⚡ لوحة الإدارة</h1>
+            <div class="admin-header-buttons">
+                <button class="admin-action-btn back-btn" onclick="returnToMainPage()">🔙 رجوع</button>
+                <button class="admin-action-btn" onclick="openChangePasswordModal()">🔑 تغيير كلمة المرور</button>
+                <button class="admin-action-btn" onclick="openChangeEmailModal()">📧 تغيير البريد</button>
+                <button class="admin-action-btn" onclick="handleAdminLogout()">تسجيل خروج</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">إجمالي الطلبات</div>
+                <div class="stat-number" id="totalRequests">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">قيد الانتظار</div>
+                <div class="stat-number" id="pendingRequests">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">مقبول</div>
+                <div class="stat-number" id="acceptedRequests">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">مرفوض</div>
+                <div class="stat-number" id="rejectedRequests">0</div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <input type="text" id="searchBox" placeholder="🔍 ابحث بالاسم أو الموبايل..." onkeyup="filterRequests()">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="setFilter('all')">الكل</button>
+                <button class="filter-btn" onclick="setFilter('pending')">⏳ قيد الانتظار</button>
+                <button class="filter-btn" onclick="setFilter('accepted')">✅ مقبول</button>
+                <button class="filter-btn" onclick="setFilter('rejected')">❌ مرفوض</button>
+            </div>
+        </div>
+
+        <div id="requestsList"></div>
+    </div>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <button class="close-btn" onclick="closeAuthModal()">&times;</button>
+            <h2>🔑 تسجيل دخول</h2>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>📧 البريد</label>
+                    <input type="email" id="loginEmail" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label>🔑 كلمة المرور</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••">
+                </div>
+                <button type="submit" class="submit-btn">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <button class="close-btn" onclick="closeAdminModal()">&times;</button>
+            <h2>🔐 تسجيل دخول المدير</h2>
+            
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>📧 البريد</label>
+                    <input type="email" id="adminEmail" required placeholder="admin@email.com">
+                </div>
+                <div class="form-group">
+                    <label>🔑 كلمة المرور</label>
+                    <input type="password" id="adminPassword" required placeholder="••••••">
+                </div>
+                <button type="submit" class="submit-btn">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <button class="close-btn" onclick="closeChangePasswordModal()">&times;</button>
+            <h2>🔑 تغيير كلمة المرور</h2>
+            
+            <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+                <div class="form-group">
+                    <label>🔐 كلمة المرور القديمة</label>
+                    <input type="password" id="oldPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>🔑 كلمة المرور الجديدة</label>
+                    <input type="password" id="newPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>✅ تأكيد</label>
+                    <input type="password" id="confirmNewPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">تغيير</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="changeEmailModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <button class="close-btn" onclick="closeChangeEmailModal()">&times;</button>
+            <h2>📧 تغيير البريد</h2>
+            
+            <form id="changeEmailForm" onsubmit="handleChangeEmail(event)">
+                <div class="form-group">
+                    <label>📧 البريد الحالي</label>
+                    <p style="color: #ffa500; font-weight: bold;" id="currentEmailDisplay"></p>
+                </div>
+                <div class="form-group">
+                    <label>✉️ البريد الجديد</label>
+                    <input type="email" id="newEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>🔐 كلمة المرور</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">تغيير</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="subscriptionModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>✨ إتمام الاشتراك</h2>
+            
+            <div class="package-info">
+                <h3 id="selectedPackage"></h3>
+                <p id="selectedDuration"></p>
+                <p id="selectedPrice" style="font-size: 20px; font-weight: bold; color: #ffaa00;"></p>
+            </div>
+            
+            <form id="subscriptionForm" onsubmit="handleSubscription(event)">
+                <div class="form-group">
+                    <label>👤 الاسم الكامل</label>
+                    <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label>📱 رقم الموبايل</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <select id="countryCode" required style="width: 120px; padding: 12px; border: 2px solid #ff6b00; border-radius: 8px; background: #1a1a1a; color: #fff; font-weight: 700; cursor: pointer;">
+                            <option value="20">🇪🇬 +20</option>
+                            <option value="966">🇸🇦 +966</option>
+                            <option value="971">🇦🇪 +971</option>
+                            <option value="965">🇰🇼 +965</option>
+                            <option value="974">🇶🇦 +974</option>
+                        </select>
+                        <input type="tel" id="phone" required placeholder="1234567890" style="flex: 1;">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>✉️ البريد الإلكتروني</label>
+                    <input type="email" id="email" required placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>🏋️ أيام التمرين</label>
+                    <select id="trainingDays" required>
+                        <option value="">-- اختر --</option>
+                        <option value="2">يومين</option>
+                        <option value="3">3 أيام</option>
+                        <option value="4">4 أيام</option>
+                        <option value="5">5 أيام</option>
+                        <option value="6">6 أيام</option>
+                        <option value="7">7 أيام</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>⚖️ الوزن (كجم)</label>
+                    <input type="number" id="weight" required placeholder="90" min="30" max="300">
+                </div>
+
+                <div class="form-group">
+                    <label>🎯 الهدف</label>
+                    <select id="goal" required>
+                        <option value="">-- اختر --</option>
+                        <option value="weight_loss">فقدان وزن</option>
+                        <option value="muscle_gain">بناء عضلات</option>
+                        <option value="fitness">اللياقة</option>
+                        <option value="body_composition">تحسين الجسم</option>
+                        <option value="strength">القوة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🤕 إصابات (اختياري)</label>
+                    <textarea id="injuries" placeholder=""></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>📸 صورة الجسم</label>
+                    <input type="file" id="bodyPhoto" accept="image/*" required>
+                </div>
+
+                <div class="form-group">
+                    <label>💳 صورة التحويل</label>
+                    <input type="file" id="transferPhoto" accept="image/*" required>
+                </div>
+                
+                <div class="payment-method">
+                    <h3>💳 الدفع عبر إنستاباي</h3>
+                    <p>@your_instapay_username</p>
+                    <a href="https://wa.me/201270247394" target="_blank" class="whatsapp-btn">
+                        💬 تواصل
+                    </a>
+                </div>
+                
+                <div class="form-group">
+                    <label>💳 رقم الحساب</label>
+                    <input type="text" id="transactionId" required placeholder="رقم أو @username">
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">تأكيد الاشتراك 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="imageModal" class="image-modal" onclick="if(event.target.id === 'imageModal') closeImageModal()">
+        <img id="expandedImage" src="" alt="صورة">
+    </div>
+
+    <script>
+        const API_URL = window.location.origin + '/api';
+        let currentUser = null;
+        let subscriptions = [];
+        let currentFilter = 'all';
+        let selectedPackageName = '';
+        let selectedPackagePrice = 0;
+        let selectedDurationText = '';
+
+        const packages = [
+            {
+                id: 'basic',
+                name: 'الباقة الأساسية',
+                prices: [
+                    { duration: 'شهر', price: 299 },
+                    { duration: 'شهرين', price: 549 },
+                    { duration: '3 شهور', price: 799 },
+                    { duration: '6 شهور', price: 1499 },
+                    { duration: 'سنة', price: 2699 }
+                ],
+                features: ['برنامج تدريبي', 'نظام غذائي أساسي', 'متابعة أسبوعية', 'مجموعة واتساب']
+            },
+            {
+                id: 'pro',
+                name: 'باقة المحترف',
+                prices: [
+                    { duration: 'شهر', price: 349 },
+                    { duration: 'شهرين', price: 649 },
+                    { duration: '3 شهور', price: 999 },
+                    { duration: '6 شهور', price: 1599 },
+                    { duration: 'سنة', price: 2999 }
+                ],
+                features: ['برنامج متقدم', 'نظام غذائي تفصيلي', 'متابعة كل 3 أيام', 'فيديوهات توضيحية']
+            },
+            {
+                id: 'gold',
+                name: 'الباقة الذهبية ⭐',
+                isPopular: true,
+                prices: [
+                    { duration: 'شهر', price: 449 },
+                    { duration: 'شهرين', price: 799 },
+                    { duration: '3 شهور', price: 999 },
+                    { duration: '6 شهور', price: 1299 },
+                    { duration: 'سنة', price: 3499 }
+                ],
+                features: ['برنامج VIP شامل', 'نظام متكامل', 'متابعة يومية', 'مكالمات فيديو', 'قياسات دورية']
+            },
+            {
+                id: 'complete',
+                name: 'التحول الكامل',
+                prices: [
+                    { duration: 'شهر', price: 549 },
+                    { duration: 'شهرين', price: 999 },
+                    { duration: '3 شهور', price: 1299 },
+                    { duration: '6 شهور', price: 1799 },
+                    { duration: 'سنة', price: 1999 }
+                ],
+                features: ['برنامج سنوي', 'نظام فصلي', 'متابعة مكثفة', 'استشارات شهرية']
+            },
+            {
+                id: 'trial',
+                name: 'باقة التجربة',
+                prices: [
+                    { duration: 'شهر', price: 99 },
+                    { duration: 'شهرين', price: 179 },
+                    { duration: '3 شهور', price: 249 },
+                    { duration: '6 شهور', price: 449 },
+                    { duration: 'سنة', price: 799 }
+                ],
+                features: ['برنامج تجريبي', 'نصائح غذائية', 'متابعة أولية', 'تقييم مجاني']
+            }
+        ];
+
+        function initPackages() {
+            const container = document.getElementById('packagesContainer');
+            container.innerHTML = packages.map(pkg => `
+                <div class="package-card ${pkg.isPopular ? 'popular' : ''}">
+                    ${pkg.isPopular ? '<span class="popular-badge">الأكثر مبيعاً</span>' : ''}
+                    <h3>${pkg.name}</h3>
+                    <div class="price" id="price-${pkg.id}">${pkg.prices[0].price} جنيه</div>
+                    
+                    <div class="duration-selector">
+                        <label>⏱️ اختر المدة</label>
+                        <select id="duration-${pkg.id}" onchange="updatePrice('${pkg.id}')">
+                            ${pkg.prices.map((p, i) => `<option value="${i}">${p.duration} - ${p.price} جنيه</option>`).join('')}
+                        </select>
+                    </div>
+                    
+                    <ul class="features">
+                        ${pkg.features.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                    <button class="subscribe-btn" type="button" onclick="openModalWithDuration('${pkg.id}', '${pkg.name}')">اشترك الآن</button>
+                </div>
+            `).join('');
+        }
+
+        function updatePrice(packageType) {
+            const pkg = packages.find(p => p.id === packageType);
+            const select = document.getElementById('duration-' + packageType);
+            const priceEl = document.getElementById('price-' + packageType);
+            const price = pkg.prices[select.value].price;
+            priceEl.innerHTML = price + ' جنيه';
+        }
+
+        function openModalWithDuration(packageType, packageName) {
+            const pkg = packages.find(p => p.id === packageType);
+            const select = document.getElementById('duration-' + packageType);
+            const priceInfo = pkg.prices[select.value];
+
+            selectedPackageName = packageName;
+            selectedPackagePrice = priceInfo.price;
+            selectedDurationText = priceInfo.duration;
+
+            document.getElementById('selectedPackage').textContent = selectedPackageName;
+            document.getElementById('selectedDuration').textContent = `⏱️ ${selectedDurationText}`;
+            document.getElementById('selectedPrice').textContent = `💰 ${selectedPackagePrice} جنيه`;
+            
+            document.getElementById('subscriptionModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('subscriptionModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminLoginModal').classList.add('active');
+            document.getElementById('adminEmail').focus();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function openChangePasswordModal() {
+            document.getElementById('changePasswordModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeChangePasswordModal() {
+            document.getElementById('changePasswordModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openChangeEmailModal() {
+            document.getElementById('changeEmailModal').classList.add('active');
+            document.getElementById('currentEmailDisplay').textContent = localStorage.getItem('userEmail') || 'البريد الحالي';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeChangeEmailModal() {
+            document.getElementById('changeEmailModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleSubscription(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ جاري...';
+            submitBtn.classList.add('loading');
+
+            const bodyPhotoInput = document.getElementById('bodyPhoto');
+            const transferPhotoInput = document.getElementById('transferPhoto');
+            let bodyPhotoData = '';
+            let transferPhotoData = '';
+            let photoCount = 0;
+
+            if (bodyPhotoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    bodyPhotoData = event.target.result;
+                    photoCount++;
+                    if (photoCount === 2) submitSubscription(bodyPhotoData, transferPhotoData, submitBtn);
+                };
+                reader.readAsDataURL(bodyPhotoInput.files[0]);
+            } else {
+                photoCount++;
+            }
+
+            if (transferPhotoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    transferPhotoData = event.target.result;
+                    photoCount++;
+                    if (photoCount === 2) submitSubscription(bodyPhotoData, transferPhotoData, submitBtn);
+                };
+                reader.readAsDataURL(transferPhotoInput.files[0]);
+            } else {
+                photoCount++;
+            }
+
+            if (photoCount === 2) submitSubscription(bodyPhotoData, transferPhotoData, submitBtn);
+        }
+
+        function submitSubscription(bodyPhotoData, transferPhotoData, submitBtn) {
+            const countryCode = document.getElementById('countryCode').value;
+            const phoneNumber = document.getElementById('phone').value.replace(/^0+/, '');
+            const fullPhone = countryCode + phoneNumber;
+
+            const data = {
+                fullName: document.getElementById('fullName').value,
+                phone: fullPhone,
+                email: document.getElementById('email').value,
+                trainingDays: document.getElementById('trainingDays').value,
+                weight: document.getElementById('weight').value,
+                goal: document.getElementById('goal').value,
+                injuries: document.getElementById('injuries').value || 'لا توجد',
+                bodyPhoto: bodyPhotoData,
+                transactionId: document.getElementById('transactionId').value,
+                transactionPhoto: transferPhotoData,
+                package: selectedPackageName,
+                duration: selectedDurationText,
+                price: selectedPackagePrice
+            };
+
+            fetch(`${API_URL}/subscriptions`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.ok) {
+                    submitBtn.textContent = '✅ تم بنجاح!';
+                    setTimeout(() => {
+                        closeModal();
+                        alert('✅ تم إرسال طلبك بنجاح!');
+                        document.getElementById('subscriptionForm').reset();
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'تأكيد الاشتراك 🚀';
+                        submitBtn.classList.remove('loading');
+                    }, 1500);
+                } else {
+                    alert('❌ خطأ: ' + (result.message || 'خطأ في الإرسال'));
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'تأكيد الاشتراك 🚀';
+                    submitBtn.classList.remove('loading');
+                }
+            })
+            .catch(err => {
+                alert('❌ خطأ في الاتصال');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'تأكيد الاشتراك 🚀';
+                submitBtn.classList.remove('loading');
+            });
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_URL}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.ok && data.token) {
+                    currentUser = { email, token: data.token, role: data.role };
+                    localStorage.setItem('userToken', data.token);
+                    localStorage.setItem('userRole', data.role);
+                    localStorage.setItem('userEmail', email);
+                    updateAuthUI();
+                    closeAuthModal();
+                    if (data.role === 'admin') {
+                        openAdminPanel(data.token);
+                    }
+                    alert('✅ تم تسجيل الدخول!');
+                } else {
+                    alert('❌ بيانات غير صحيحة');
+                }
+            } catch (err) {
+                alert('❌ خطأ في الاتصال');
+            }
+        }
+
+        function updateAuthUI() {
+            if (currentUser) {
+                document.getElementById('openAuthBtn').style.display = 'none';
+                document.getElementById('userMenu').style.display = 'block';
+                if (currentUser.role === 'admin') {
+                    document.getElementById('adminBtn').style.display = 'block';
+                }
+            } else {
+                document.getElementById('openAuthBtn').style.display = 'block';
+                document.getElementById('userMenu').style.display = 'none';
+                document.getElementById('adminBtn').style.display = 'none';
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            updateAuthUI();
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('mainPage').style.display = 'block';
+            alert('تم تسجيل الخروج ✅');
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            try {
+                const response = await fetch(`${API_URL}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.ok && data.token && data.role === 'admin') {
+                    currentUser = { email, token: data.token, role: 'admin' };
+                    localStorage.setItem('userToken', data.token);
+                    localStorage.setItem('userRole', 'admin');
+                    localStorage.setItem('userEmail', email);
+                    document.getElementById('mainPage').style.display = 'none';
+                    document.getElementById('adminPanel').classList.add('active');
+                    closeAdminModal();
+                    loadAdminData(data.token);
+                    alert('🔐 مرحباً أيها المدير!');
+                } else {
+                    alert('❌ بيانات المدير غير صحيحة');
+                }
+            } catch (err) {
+                alert('❌ خطأ في الاتصال');
+            }
+        }
+
+        function handleAdminLogout() {
+            handleLogout();
+        }
+
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+
+            if (newPassword !== confirmNewPassword) {
+                alert('❌ كلمات المرور غير متطابقة');
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('userToken');
+                const response = await fetch(`${API_URL}/users/change-password`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ oldPassword, newPassword })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.ok) {
+                    alert('✅ تم تغيير كلمة المرور بنجاح');
+                    closeChangePasswordModal();
+                } else {
+                    alert('❌ ' + (data.message || 'خطأ'));
+                }
+            } catch (err) {
+                alert('❌ خطأ في الاتصال');
+            }
+        }
+
+        async function handleChangeEmail(e) {
+            e.preventDefault();
+            
+            const newEmail = document.getElementById('newEmail').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            try {
+                const token = localStorage.getItem('userToken');
+                const response = await fetch(`${API_URL}/users/change-email`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ newEmail, password: confirmPassword })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.ok) {
+                    localStorage.setItem('userEmail', data.newEmail || newEmail);
+                    if (data.token) {
+                        localStorage.setItem('userToken', data.token);
+                    }
+                    alert('✅ تم تغيير البريد بنجاح');
+                    closeChangeEmailModal();
+                } else {
+                    alert('❌ ' + (data.message || 'خطأ'));
+                }
+            } catch (err) {
+                alert('❌ خطأ في الاتصال');
+            }
+        }
+
+        function returnToMainPage() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('mainPage').style.display = 'block';
+        }
+
+        function openAdminPanel(token) {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('adminPanel').classList.add('active');
+            loadAdminData(token);
+        }
+
+        async function loadAdminData(token) {
+            try {
+                const response = await fetch(`${API_URL}/subscriptions`, {
+                    method: 'GET',
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.ok && Array.isArray(data.list)) {
+                    subscriptions = data.list;
+                    displayAdminPanel();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function displayAdminPanel() {
+            updateStats();
+            displayRequests();
+        }
+
+        function updateStats() {
+            document.getElementById('totalRequests').textContent = subscriptions.length;
+            document.getElementById('pendingRequests').textContent = subscriptions.filter(s => s.status === 'pending').length;
+            document.getElementById('acceptedRequests').textContent = subscriptions.filter(s => s.status === 'accepted').length;
+            document.getElementById('rejectedRequests').textContent = subscriptions.filter(s => s.status === 'rejected').length;
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            displayRequests();
+        }
+
+        function filterRequests() {
+            displayRequests();
+        }
+
+        async function loadImagePreview(requestId, imageType) {
+            try {
+                const response = await fetch(`${API_URL}/subscriptions/${requestId}/images?type=${imageType}`, {
+                    headers: { 
+                        'Authorization': `Bearer ${localStorage.getItem('userToken')}`
+                    }
+                });
+
+                const data = await response.json();
+                if (data.ok && data.image) {
+                    const img = document.getElementById(`${imageType}-${requestId}`);
+                    if (img) img.src = data.image;
+                }
+            } catch (err) {
+                console.error('Error:', err);
+            }
+        }
+
+        function displayRequests() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            let filtered = subscriptions;
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(s => s.status === currentFilter);
+            }
+
+            filtered = filtered.filter(s => 
+                s.full_name.toLowerCase().includes(searchTerm) || 
+                s.phone.includes(searchTerm)
+            );
+
+            const container = document.getElementById('requestsList');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #888;">📭 لا توجد طلبات</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(req => `
+                <div class="request-card">
+                    <div class="request-header">
+                        <div>
+                            <h3>${req.full_name}</h3>
+                            <small style="color: #888;">📅 ${new Date(req.created_at).toLocaleDateString('ar-EG')}</small>
+                        </div>
+                        <span class="status-badge status-${req.status}">
+                            ${req.status === 'pending' ? '⏳ قيد الانتظار' : req.status === 'accepted' ? '✅ مقبول' : '❌ مرفوض'}
+                        </span>
+                    </div>
+
+                    <div class="request-content">
+                        <div>
+                            <div class="info-row"><span class="info-label">📱:</span> <span class="info-value">${req.phone}</span></div>
+                            <div class="info-row"><span class="info-label">✉️:</span> <span class="info-value">${req.email}</span></div>
+                            <div class="info-row"><span class="info-label">📦:</span> <span class="info-value">${req.package}</span></div>
+                            <div class="info-row"><span class="info-label">⏱️:</span> <span class="info-value">${req.duration}</span></div>
+                            <div class="info-row"><span class="info-label">💰:</span> <span class="info-value">${req.price} جنيه</span></div>
+                        </div>
+                        <div>
+                            <div class="info-row"><span class="info-label">🏋️:</span> <span class="info-value">${req.training_days}</span></div>
+                            <div class="info-row"><span class="info-label">⚖️:</span> <span class="info-value">${req.weight} كجم</span></div>
+                            <div class="info-row"><span class="info-label">🎯:</span> <span class="info-value">${getGoalText(req.goal)}</span></div>
+                            <div class="info-row"><span class="info-label">🤕:</span> <span class="info-value">${req.injuries}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="image-gallery">
+                        ${req.has_body_photo ? `<div class="image-thumbnail" onclick="loadImagePreview(${req.id}, 'body'); setTimeout(() => showImageModal(document.getElementById('body-${req.id}').src), 100)"><img id="body-${req.id}" src="" alt="صورة" /><span class="image-label">📸</span></div>` : `<div class="no-image">❌ لا توجد صورة</div>`}
+                        ${req.has_transaction_photo ? `<div class="image-thumbnail" onclick="loadImagePreview(${req.id}, 'transfer'); setTimeout(() => showImageModal(document.getElementById('transfer-${req.id}').src), 100)"><img id="transfer-${req.id}" src="" alt="صورة" /><span class="image-label">💳</span></div>` : `<div class="no-image">❌ لا توجد صورة</div>`}
+                    </div>
+
+                    <div class="action-buttons">
+                        ${req.status === 'pending' ? `
+                            <button class="action-btn accept-btn" onclick="handleAdminAction(${req.id}, 'accepted', '${req.phone}', '${req.full_name}')">✅ قبول</button>
+                            <button class="action-btn reject-btn" onclick="handleAdminAction(${req.id}, 'rejected', '${req.phone}', '${req.full_name}')">❌ رفض</button>
+                        ` : ''}
+                        ${req.status === 'rejected' ? `
+                            <button class="action-btn delete-btn" onclick="deleteSubscription(${req.id}, '${req.full_name}')">🗑️ حذف</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            filtered.forEach(req => {
+                if (req.has_body_photo) loadImagePreview(req.id, 'body');
+                if (req.has_transaction_photo) loadImagePreview(req.id, 'transfer');
+            });
+        }
+
+        function handleAdminAction(id, action, phone, name) {
+            let message = action === 'accepted' 
+                ? `✅ مرحباً ${name}!\n\nتم قبول طلبك بنجاح! 🎉\n\nسيتم التواصل معك قريباً. 💪`
+                : `تم مراجعة طلبك ${name}، للأسف لم يتم قبول الطلب. 📞`;
+
+            let phoneNumber = phone.replace(/[^\d]/g, '');
+            if (!phoneNumber.match(/^[1-9]/)) phoneNumber = '20' + phoneNumber;
+            if (phoneNumber.startsWith('0')) phoneNumber = '20' + phoneNumber.substring(1);
+
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+
+            updateSubscriptionStatus(id, action);
+            updateStats();
+            displayRequests();
+        }
+
+        async function updateSubscriptionStatus(id, status) {
+            const token = localStorage.getItem('userToken');
+            if (!token) return;
+
+            try {
+                await fetch(`${API_URL}/subscriptions/${id}/status`, {
+                    method: 'POST',
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status })
+                });
+            } catch (err) {
+                console.error('Error:', err);
+            }
+        }
+
+        async function deleteSubscription(id, name) {
+            if (!confirm(`هل متأكد من حذف طلب ${name}؟`)) return;
+
+            const token = localStorage.getItem('userToken');
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_URL}/subscriptions/${id}`, {
+                    method: 'DELETE',
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.ok) {
+                    alert('✅ تم الحذف');
+                    subscriptions = subscriptions.filter(s => s.id !== id);
+                    updateStats();
+                    displayRequests();
+                } else {
+                    alert('❌ خطأ');
+                }
+            } catch (err) {
+                alert('❌ خطأ');
+            }
+        }
+
+        function getGoalText(goal) {
+            const goals = {
+                'weight_loss': 'فقدان وزن',
+                'muscle_gain': 'بناء عضلات',
+                'fitness': 'اللياقة',
+                'body_composition': 'تحسين الجسم',
+                'strength': 'القوة'
+            };
+            return goals[goal] || goal;
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        function showImageModal(src) {
+            document.getElementById('expandedImage').src = src;
+            document.getElementById('imageModal').classList.add('active');
+        }
+
+        function checkExistingLogin() {
+            const token = localStorage.getItem('userToken');
+            const email = localStorage.getItem('userEmail');
+            const role = localStorage.getItem('userRole');
+            
+            if (token && email) {
+                currentUser = { email, token, role };
+                updateAuthUI();
+                
+                if (role === 'admin') {
+                    document.getElementById('mainPage').style.display = 'none';
+                    document.getElementById('adminPanel').classList.add('active');
+                    loadAdminData(token);
+                }
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target.id === 'authModal') closeAuthModal();
+            if (event.target.id === 'adminLoginModal') closeAdminModal();
+            if (event.target.id === 'changePasswordModal') closeChangePasswordModal();
+            if (event.target.id === 'changeEmailModal') closeChangeEmailModal();
+            if (event.target.id === 'imageModal') closeImageModal();
+            if (event.target.id === 'subscriptionModal') closeModal();
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+                closeAdminModal();
+                closeChangePasswordModal();
+                closeChangeEmailModal();
+                closeImageModal();
+                closeModal();
+            }
+        });
+
+        initPackages();
+        checkExistingLogin();
+    </script>
+</body>
+</html>
